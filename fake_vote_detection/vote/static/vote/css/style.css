@@ -1,0 +1,158 @@
+ body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1f005c, #5b0060, #870160, #ac255e, #ca485c);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1605902711622-cfb43c4437e1?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .glass-box {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      max-width: 700px;
+      margin: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .glass-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .btn-glow {
+      background: linear-gradient(90deg, #7b2ff7, #f107a3);
+      border: none;
+      color: white;
+      font-weight: 500;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 12px rgba(241, 7, 163, 0.4);
+    }
+
+    .btn-glow:hover {
+      box-shadow: 0 0 20px rgba(241, 7, 163, 0.7);
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-weight: 600;
+      margin-bottom: 40px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .card-glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 25px;
+      color: #fff;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card-glass:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    footer {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      padding: 30px 0;
+      text-align: center;
+      color: #ddd;
+    }
+
+    footer a {
+      color: #fff;
+      margin: 0 10px;
+      transition: 0.3s;
+    }
+
+    footer a:hover {
+      color: #f107a3;
+    }
+
+    .about-img {
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      width: 100%;
+    }
+    /* Signin / Signup Form Fields */
+.glass-box form input[type="text"],
+.glass-box form input[type="email"],
+.glass-box form input[type="password"] {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 10px 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Focus effect */
+.glass-box form input[type="text"]:focus,
+.glass-box form input[type="email"]:focus,
+.glass-box form input[type="password"]:focus {
+  border: 1px solid #f107a3;
+  box-shadow: 0 0 15px rgba(241, 7, 163, 0.5);
+}
+
+/* Placeholder text style */
+.glass-box form input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Submit Button (already have .btn-glow) */
+.glass-box form button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  font-size: 16px;
+}

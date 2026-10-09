@@ -1,0 +1,31 @@
+{% extends 'vote/base.html' %}
+{% block title %}{{ candidate.name }} – Details{% endblock %}
+{% block content %}
+
+<div class="container mt-5">
+  <div class="card p-4 card-glass">
+
+    <div class="text-center">
+      <img src="{{ candidate.photo.url }}" width="250" height="250" class="rounded mb-3">
+      <h2>{{ candidate.name }}</h2>
+
+      {% if candidate.party.logo %}
+        <img src="{{ candidate.party.logo.url }}" width="80" class="my-3">
+      {% endif %}
+
+      <h5 class="text-light">{{ candidate.party.name }}</h5>
+    </div>
+
+    <hr>
+
+    <h4>About Candidate</h4>
+    <p class="lead">{{ candidate.details }}</p>
+
+    <div class="text-center mt-4">
+      <a href="{% url 'candidate' %}" class="btn btn-secondary">Back</a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

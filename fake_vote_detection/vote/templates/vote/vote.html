@@ -1,0 +1,68 @@
+{% extends "vote/base.html" %}
+
+{% block title %}Vote – VoteEasy Neo{% endblock %}
+{% block content %}
+
+<style>
+/* Smooth glass card */
+.card-glass {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 30px;
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Center page properly */
+.vote-container {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Beautiful button */
+.verify-btn {
+    padding: 12px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0072ff, #00e5ff);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.verify-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 114, 255, 0.4);
+}
+
+/* Title */
+h2 {
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: white;
+}
+</style>
+
+<section class="container vote-container">
+    <div class="card-glass text-center" style="width: 100%; max-width: 500px;">
+
+        <h2>Welcome to Voting</h2>
+
+        <button id="startVerifyBtn" class="verify-btn">
+            Verify You
+        </button>
+
+    </div>
+</section>
+
+<script>
+document.getElementById("startVerifyBtn").onclick = function () {
+    window.location.href = "{% url 'start_verify' %}";
+};
+</script>
+
+{% endblock %}

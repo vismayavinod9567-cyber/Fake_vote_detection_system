@@ -1,0 +1,39 @@
+{% extends "vote/base.html" %}
+{% block content %}
+
+<h2 class="text-center mb-4">Select Your Candidate</h2>
+
+<form method="POST" action="{% url 'submit_vote' %}">
+    {% csrf_token %}
+
+    <div class="container">
+        <div class="row">
+
+            {% for c in candidates %}
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow-sm">
+                    <img src="{{ c.party_logo.url }}" class="card-img-top" alt="{{ c.name }}">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">{{ c.name }}</h5>
+                        <p class="text-muted">{{ c.party_name }}</p>
+
+                        <input type="radio" name="candidate" value="{{ c.id }}" required>
+                        <label>Select</label>
+                    </div>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <div class="text-center">
+        <button type="submit" class="btn btn-primary btn-lg mt-3">Submit Vote</button>
+    </div>
+
+</form>
+
+{% endblock %}

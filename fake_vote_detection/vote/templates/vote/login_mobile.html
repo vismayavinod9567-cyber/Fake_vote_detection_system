@@ -1,0 +1,42 @@
+
+{% extends 'vote/base.html' %}
+{% block title %}Home – VoteEasy Neo{% endblock %}
+{% block content %}
+{% load static %}
+<section class="hero">
+    <div class="container">
+      <div class="glass-box">
+        <h1 class="display-5 fw-bold mb-3">Login with <span style="color:#f107a3;">Mobile</span></h1>
+        <p class="lead mb-4">
+            <form method="POST">
+            {% csrf_token %}
+            <label>Mobile Number</label>
+            <input type="text" name="mobile" required>
+            <button type="submit" class="btn btn-glow btn-lg">Send OTP</button>
+          </form></p>
+        <div class="d-flex justify-content-center gap-3">
+            {% if messages %}
+            <div class="container mt-3">
+              {% for message in messages %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+          
+         
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+{% endblock %}

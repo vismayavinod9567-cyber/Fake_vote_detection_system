@@ -1,0 +1,104 @@
+{% extends 'vote/base.html' %}
+{% block title %}Face Verification – VoteEasy{% endblock %}
+{% block content %}
+
+<style>
+.card-glass {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 25px;
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+.verify-btn {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0072ff, #00e5ff);
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+.verify-btn:hover {
+    transform: scale(1.05);
+}
+#loading-spinner {
+    display: none;
+    margin-top: 20px;
+    color: white;
+    font-size: 18px;
+}
+</style>
+
+<div class="container text-center mt-5" style="max-width:500px;">
+    <div class="card-glass">
+
+        <div class="container text-center mt-5">
+            <h2 style="color: white;">Face Verification</h2>
+        
+            <video id="video" autoplay style="width: 350px; border: 3px solid #00e5ff; border-radius:10px;"></video>
+        
+            <br><br>
+        
+            <button id="captureBtn" style="padding: 12px 25px; background:#0072ff; color:#fff; border:none; border-radius:10px; cursor:pointer;">
+                Capture & Verify
+            </button>
+        
+            <form id="verifyForm" method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="image" id="capturedImage">
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+// OPEN CAMERA
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => { document.getElementById("video").srcObject = stream; })
+.catch(err => { alert("Camera blocked: " + err); });
+
+// ON CLICK → CAPTURE + SEND AJAX
+document.getElementById("captureBtn").onclick = async function () {
+    let video = document.getElementById("video");
+    let canvas = document.createElement("canvas");
+
+    canvas.width = 350;
+    canvas.height = 250;
+
+    let ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, 350, 250);
+
+    let base64 = canvas.toDataURL("image/png");
+
+    document.getElementById("capturedImage").value = base64;
+
+    // AJAX SEND
+    let formData = new FormData(document.getElementById("verifyForm"));
+
+    try {
+        let response = await fetch("{% url 'face_verify_process' %}", {
+            method: "POST",
+            body: formData
+        });
+
+        let result = await response.json();
+        console.log(JSON.stringify(result)+"############");
+
+        if (result.status === "ok") {
+            alert("Face Verified Successfully!");
+            window.location.href = "/candidate_vote/";
+        } else {
+            alert("Verification Failed!");
+        }
+
+    } catch (err) {
+        console.error("Error:", err);
+        alert("Error sending image");
+    }
+};
+</script>
+
+{% endblock %}

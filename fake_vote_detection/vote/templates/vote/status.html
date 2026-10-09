@@ -1,0 +1,127 @@
+{% extends "vote/base.html" %}
+{% block content %}
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+    }
+    .status-container {
+        text-align: center;
+        padding: 40px;
+    }
+
+    .icon-success {
+        font-size: 80px;
+        color: #28a745;
+    }
+
+    .icon-warning {
+        font-size: 80px;
+        color: #ffc107;
+    }
+
+    .msg-success {
+        color: #28a745;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .msg-warning {
+        color: #dc3545;
+        font-size: 24px;
+        font-weight: bold;
+    }
+    .page-wrapper {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .content-area {
+        flex: 1;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .thank-icon-success {
+        font-size: 80px;
+        color: #28a745;
+        margin-bottom: 20px;
+    }
+
+    .thank-icon-error {
+        font-size: 80px;
+        color: #dc3545;
+        margin-bottom: 20px;
+    }
+
+    .smile {
+        font-size: 40px;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="page-wrapper">
+
+    <div class="content-area">
+      
+       
+ 
+        {% if messages %}
+            {% for message in messages %}
+
+                <!-- 🔥 Show message -->
+                <div class="alert alert-{{ message.tags }} mb-4">
+                    {{ message }}
+                </div>
+
+                <!-- 👇 Show different icons based on message type -->
+                {% if message.tags == "success" %}
+                    <i class="fas fa-check-circle thank-icon-success"></i>
+
+                    <h2>Your vote has been recorded</h2>
+
+                    <h2 style="color:green; margin-top: 20px;">
+                        Thank you for voting!
+                        <span class="smile">😊</span>
+                    </h2>
+
+                {% elif message.tags == "error" %}
+                    <i class="fas fa-times-circle thank-icon-error"></i>
+
+                    <h2 style="color:#dc3545;">
+                        Voting Failed!
+                    </h2>
+
+                    <h3 style="margin-top: 10px;">
+                        Please try again or contact support.
+                    </h3>
+
+                {% endif %}
+
+            {% endfor %}
+        {%   elif profile.has_voted %}
+        <div class="status-container">
+        <!-- ✔ User Already Voted -->
+        <i class="fas fa-check-circle icon-success"></i>
+        <h2 class="msg-success">You have successfully voted.</h2>
+
+    {% else %}
+        <!-- ❗ User Not Voted Yet -->
+        <i class="fas fa-exclamation-triangle icon-warning"></i>
+        <h2 class="msg-warning">You have not voted yet.</h2>
+        <p style="margin-top:10px; font-size:18px;">
+            Please cast your vote.
+        </p>
+    </div>
+    {% endif %}
+      
+
+    </div>
+
+    <div style="height: 200px;"></div>
+
+</div>
+
+{% endblock %}

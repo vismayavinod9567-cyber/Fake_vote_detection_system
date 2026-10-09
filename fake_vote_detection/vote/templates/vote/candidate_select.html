@@ -1,0 +1,104 @@
+{% extends "vote/base.html" %}
+{% block title %}Select Your Candidate{% endblock %}
+
+{% block content %}
+<section class="container mt-4">
+ 
+
+
+
+<style>
+  .evm-container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: #f7f7f7;
+      border: 2px solid #555;
+      padding: 20px;
+      border-radius: 10px;
+  }
+
+  .evm-header {
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      color: #951010;
+  }
+
+  .evm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #333;
+      padding: 10px;
+      margin-bottom: 12px;
+      background: rgb(176, 163, 183);
+      border-radius: 5px;
+  }
+
+  .evm-candidate {
+      width: 45%;
+      font-size: 18px;
+      font-weight: 600;
+  }
+
+  .evm-party-logo img {
+      width: 100px;
+      height: 60px;
+      object-fit: contain;
+      border: 1px solid #ccc;
+      padding: 3px;
+      background: #fff;
+  }
+
+  .evm-vote button {
+      background-color: #13df38;
+      color: rgb(165, 12, 12);
+      border: none;
+      font-size: 18px;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+  }
+
+  .evm-vote button:hover {
+      background-color: #125ca1;
+  }
+
+</style>
+<section class="container mt-4">
+<div class="evm-container">
+
+  <div class="evm-header">Digital Voting Machine</div>
+
+  {% for c in candidates %}
+  <div class="evm-row">
+
+      <!-- Candidate Info -->
+      <div class="evm-candidate">
+         
+          <span style="font-size:14px; color:#951010;"> <b>{{ c.name }}</b><br></span>
+      </div>
+
+      <!-- Party Logo -->
+      <div class="evm-party-logo">
+          <img src="{{ c.party.logo.url }}" alt="Party Logo">
+      </div>
+
+      <!-- Vote Button -->
+      <div class="evm-vote">
+          <form method="POST" action="{% url 'submit_vote' %}">
+              {% csrf_token %}
+              <input type="hidden" name="candidate" value="{{ c.id }}">
+              <button type="submit">VOTE</button>
+          </form>
+      </div>
+
+  </div>
+  {% endfor %}
+
+</div>
+</section>
+{% endblock %}
