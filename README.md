@@ -140,18 +140,12 @@ http://127.0.0.1:8000/admin/
 
 ## Important Notes
 
-- OTP generation currently uses console output. A real SMS gateway is not configured.
+
 - Face verification requires a registered voter profile photo.
 - The application uses SQLite for local development.
 - Configure a production-grade database, secure hosting, and appropriate security controls before real-world use.
 - Do not use real Aadhaar numbers or other sensitive personal information in public demonstrations.
 
-## Future Improvements
-
-- Integrate a real SMS gateway for OTP delivery.
-- Improve voter identity verification.
-- Add enhanced election result reporting.
-- Improve deployment and production security.
 
 ## Disclaimer
 
